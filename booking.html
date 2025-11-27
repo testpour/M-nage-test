@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Nettoyage 1</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver - EcoClean</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        border: "hsl(214 32% 91%)",
+                        input: "hsl(214 32% 91%)",
+                        ring: "hsl(176 70% 41%)",
+                        background: "hsl(210 40% 98%)",
+                        foreground: "hsl(222 47% 11%)",
+                        primary: {
+                            DEFAULT: "hsl(176 70% 41%)",
+                            foreground: "hsl(0 0% 100%)",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(210 40% 96%)",
+                            foreground: "hsl(222 47% 11%)",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(0 84% 60%)",
+                            foreground: "hsl(210 40% 98%)",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(210 40% 96%)",
+                            foreground: "hsl(215 16% 47%)",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(176 70% 95%)",
+                            foreground: "hsl(176 70% 41%)",
+                        },
+                        popover: {
+                            DEFAULT: "hsl(0 0% 100%)",
+                            foreground: "hsl(222 47% 11%)",
+                        },
+                        card: {
+                            DEFAULT: "hsl(0 0% 100%)",
+                            foreground: "hsl(222 47% 11%)",
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        lg: "0.75rem",
+                        md: "calc(0.75rem - 2px)",
+                        sm: "calc(0.75rem - 4px)",
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-muted/10 text-foreground antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex h-16 items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                        <i data-lucide="sparkles" class="h-5 w-5"></i>
+                    </div>
+                    <span class="font-display text-xl font-bold tracking-tight text-foreground">
+                        EcoClean
+                    </span>
+                </a>
+                <div class="hidden md:flex md:items-center md:gap-8">
+                    <a href="index.html" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Accueil</a>
+                    <a href="index.html#services" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Services</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 container mx-auto px-4 py-8 md:py-12">
+        <div class="max-w-5xl mx-auto">
+            <!-- Steps -->
+            <div class="mb-8 md:mb-12">
+                <div class="flex items-center justify-center gap-4">
+                    <!-- Step 1 Indicator -->
+                    <div class="flex items-center">
+                        <div id="step-indicator-1" class="flex h-10 w-10 items-center justify-center rounded-full border-2 font-semibold transition-colors border-primary bg-primary text-primary-foreground">
+                            1
+                        </div>
+                        <div id="step-line-1" class="h-1 w-12 md:w-24 mx-2 rounded-full transition-colors bg-muted-foreground/30"></div>
+                    </div>
+                    <!-- Step 2 Indicator -->
+                    <div class="flex items-center">
+                        <div id="step-indicator-2" class="flex h-10 w-10 items-center justify-center rounded-full border-2 font-semibold transition-colors border-muted-foreground/30 text-muted-foreground">
+                            2
+                        </div>
+                        <div id="step-line-2" class="h-1 w-12 md:w-24 mx-2 rounded-full transition-colors bg-muted-foreground/30"></div>
+                    </div>
+                    <!-- Step 3 Indicator -->
+                    <div class="flex items-center">
+                        <div id="step-indicator-3" class="flex h-10 w-10 items-center justify-center rounded-full border-2 font-semibold transition-colors border-muted-foreground/30 text-muted-foreground">
+                            3
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-12 md:gap-24 mt-2 text-sm font-medium text-muted-foreground">
+                    <span id="step-label-1" class="text-primary">Créneau</span>
+                    <span id="step-label-2" class="">Coordonnées</span>
+                    <span id="step-label-3" class="">Confirmation</span>
+                </div>
+            </div>
+
+            <!-- Step 1 Content -->
+            <div id="step-1" class="grid gap-8 lg:grid-cols-2 animate-fade-in-up">
+                <div class="rounded-lg border bg-card text-card-foreground border-none shadow-md">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-display mb-2">1. Choisissez une date</h3>
+                        <p class="text-muted-foreground mb-6">Sélectionnez le jour de l'intervention</p>
+                        <div class="flex justify-center">
+                            <input type="date" id="date-picker" class="p-4 border rounded-md w-full bg-background text-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg border bg-card text-card-foreground border-none shadow-md flex flex-col">
+                    <div class="p-6 flex-1">
+                        <h3 class="text-2xl font-bold font-display mb-2">2. Choisissez un horaire</h3>
+                        <p class="text-muted-foreground mb-6" id="selected-date-display">Veuillez d'abord sélectionner une date</p>
+                        <div class="grid gap-3 sm:grid-cols-2" id="time-slots">
+                            <button class="time-slot-btn h-14 justify-start px-4 text-base font-normal transition-all border rounded-md hover:bg-accent flex items-center w-full" disabled>
+                                <i data-lucide="clock" class="mr-2 h-4 w-4 opacity-50"></i> 08:00 - 10:00
+                            </button>
+                            <button class="time-slot-btn h-14 justify-start px-4 text-base font-normal transition-all border rounded-md hover:bg-accent flex items-center w-full" disabled>
+                                <i data-lucide="clock" class="mr-2 h-4 w-4 opacity-50"></i> 10:00 - 12:00
+                            </button>
+                            <button class="time-slot-btn h-14 justify-start px-4 text-base font-normal transition-all border rounded-md hover:bg-accent flex items-center w-full" disabled>
+                                <i data-lucide="clock" class="mr-2 h-4 w-4 opacity-50"></i> 13:00 - 15:00
+                            </button>
+                            <button class="time-slot-btn h-14 justify-start px-4 text-base font-normal transition-all border rounded-md hover:bg-accent flex items-center w-full" disabled>
+                                <i data-lucide="clock" class="mr-2 h-4 w-4 opacity-50"></i> 15:00 - 17:00
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t bg-muted/20">
+                        <button id="btn-next-1" class="w-full h-12 text-lg inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-primary text-primary-foreground hover:bg-primary/90" disabled>
+                            Continuer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 Content -->
+            <div id="step-2" class="hidden max-w-2xl mx-auto animate-fade-in-up">
+                <div class="rounded-lg border bg-card text-card-foreground border-none shadow-lg">
+                    <div class="p-6">
+                        <button id="btn-back-1" class="w-fit mb-4 -ml-2 text-muted-foreground hover:text-foreground inline-flex items-center px-4 py-2 rounded-md hover:bg-accent">
+                            <i data-lucide="arrow-left" class="mr-2 h-4 w-4"></i>
+                            Retour au calendrier
+                        </button>
+                        <h3 class="text-2xl font-bold font-display mb-2">Vos coordonnées</h3>
+                        <p class="text-muted-foreground mb-6">
+                            Remplissez le formulaire pour finaliser la réservation.
+                        </p>
+                        
+                        <form id="booking-form" class="space-y-6">
+                            <div class="grid gap-4 md:grid-cols-2">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium leading-none">Nom complet</label>
+                                    <input required class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" placeholder="Jean Dupont">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium leading-none">Email</label>
+                                    <input required type="email" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" placeholder="jean@exemple.fr">
+                                </div>
+                            </div>
+                            
+                            <div class="grid gap-4 md:grid-cols-2">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium leading-none">Téléphone</label>
+                                    <input required class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" placeholder="06 12 34 56 78">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium leading-none">Type de service</label>
+                                    <select class="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                                        <option value="residential">Nettoyage Résidentiel</option>
+                                        <option value="office">Nettoyage de Bureaux</option>
+                                        <option value="deep">Grand Nettoyage</option>
+                                        <option value="moving">Déménagement</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none">Adresse d'intervention</label>
+                                <textarea required class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 resize-none" placeholder="123 Rue de la Paix, Code Postal, Ville..."></textarea>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none">Notes supplémentaires</label>
+                                <textarea class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 resize-none" placeholder="Code d'entrée, animaux..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full h-12 text-lg inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-primary text-primary-foreground hover:bg-primary/90">
+                                Confirmer la réservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 Content -->
+            <div id="step-3" class="hidden max-w-md mx-auto text-center animate-scale-in">
+                <div class="rounded-lg border bg-card text-card-foreground border-none shadow-xl overflow-hidden">
+                    <div class="bg-primary h-2 w-full"></div>
+                    <div class="p-6 pt-12 pb-12 space-y-6">
+                        <div class="mx-auto w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="check-circle-2" class="h-10 w-10"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h2 class="text-3xl font-bold font-display">Merci !</h2>
+                            <p class="text-muted-foreground text-lg">
+                                Votre réservation a été confirmée avec succès.
+                            </p>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button onclick="window.location.reload()" class="w-full inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                                Faire une autre réservation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple Booking Logic
+        const datePicker = document.getElementById('date-picker');
+        const timeSlots = document.querySelectorAll('.time-slot-btn');
+        const btnNext1 = document.getElementById('btn-next-1');
+        const btnBack1 = document.getElementById('btn-back-1');
+        const dateDisplay = document.getElementById('selected-date-display');
+        const bookingForm = document.getElementById('booking-form');
+
+        let selectedDate = null;
+        let selectedTime = null;
+
+        // Date Selection
+        datePicker.addEventListener('change', (e) => {
+            selectedDate = e.target.value;
+            if (selectedDate) {
+                dateDisplay.textContent = new Date(selectedDate).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                timeSlots.forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50');
+                });
+            } else {
+                dateDisplay.textContent = "Veuillez d'abord sélectionner une date";
+                timeSlots.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50');
+                    btn.classList.remove('ring-2', 'ring-primary');
+                });
+                btnNext1.disabled = true;
+            }
+        });
+
+        // Time Selection
+        timeSlots.forEach(btn => {
+            btn.addEventListener('click', () => {
+                timeSlots.forEach(b => b.classList.remove('ring-2', 'ring-primary'));
+                btn.classList.add('ring-2', 'ring-primary');
+                selectedTime = btn.textContent.trim();
+                btnNext1.disabled = false;
+            });
+        });
+
+        // Navigation
+        btnNext1.addEventListener('click', () => {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            updateSteps(2);
+        });
+
+        btnBack1.addEventListener('click', () => {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            updateSteps(1);
+        });
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate submission
+            const btn = bookingForm.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.innerHTML = '<i data-lucide="loader-2" class="mr-2 h-4 w-4 animate-spin"></i> Confirmation...';
+            btn.disabled = true;
+            lucide.createIcons();
+
+            setTimeout(() => {
+                document.getElementById('step-2').classList.add('hidden');
+                document.getElementById('step-3').classList.remove('hidden');
+                updateSteps(3);
+            }, 1500);
+        });
+
+        function updateSteps(step) {
+            const s1Ind = document.getElementById('step-indicator-1');
+            const s2Ind = document.getElementById('step-indicator-2');
+            const s3Ind = document.getElementById('step-indicator-3');
+            const l1 = document.getElementById('step-line-1');
+            const l2 = document.getElementById('step-line-2');
+            
+            const s1Lab = document.getElementById('step-label-1');
+            const s2Lab = document.getElementById('step-label-2');
+            const s3Lab = document.getElementById('step-label-3');
+
+            // Reset
+            [s1Ind, s2Ind, s3Ind].forEach(el => {
+                el.classList.remove('bg-primary', 'text-primary-foreground', 'border-primary');
+                el.classList.add('text-muted-foreground', 'border-muted-foreground/30');
+            });
+            [l1, l2].forEach(el => el.classList.remove('bg-primary'));
+            [s1Lab, s2Lab, s3Lab].forEach(el => el.classList.remove('text-primary'));
+
+            // Active
+            if (step >= 1) {
+                s1Ind.classList.add('bg-primary', 'text-primary-foreground', 'border-primary');
+                s1Ind.classList.remove('text-muted-foreground', 'border-muted-foreground/30');
+                s1Lab.classList.add('text-primary');
+            }
+            if (step >= 2) {
+                l1.classList.add('bg-primary');
+                s2Ind.classList.add('bg-primary', 'text-primary-foreground', 'border-primary');
+                s2Ind.classList.remove('text-muted-foreground', 'border-muted-foreground/30');
+                s2Lab.classList.add('text-primary');
+            }
+            if (step >= 3) {
+                l2.classList.add('bg-primary');
+                s3Ind.classList.add('bg-primary', 'text-primary-foreground', 'border-primary');
+                s3Ind.classList.remove('text-muted-foreground', 'border-muted-foreground/30');
+                s3Lab.classList.add('text-primary');
+                // Change to checkmark
+                s3Ind.innerHTML = '<i data-lucide="check-circle-2" class="h-6 w-6"></i>';
+                lucide.createIcons();
+            }
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
